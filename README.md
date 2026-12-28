@@ -26,11 +26,9 @@ professional credentials and downloadable resume.
 
 ## Live Portfolio
 
-> Live portfolio URL will be updated after production deployment.
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Website-00C7B7?style=for-the-badge&logo=vercel&logoColor=white)](https://vaibhav-sharma-portfolio-eight.vercel.app)
 
-[GitHub Repository](https://github.com/WHITEDEVILdn/vaibhav-sharma-portfolio)
-
----
+**Production URL:** https://vaibhav-sharma-portfolio-eight.vercel.app
 
 ## Key Features
 
