@@ -220,7 +220,7 @@ export const PROJECTS = [
     ],
     links: {
       live: '#',
-      github: '#',
+      github: 'https://github.com/WHITEDEVILdn/Smart-Glove-IoT',
     },
   },
   {
