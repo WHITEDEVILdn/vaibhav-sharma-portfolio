@@ -7,20 +7,20 @@ import { EDUCATION, QUICK_FACTS } from '../constants/data'
 import { fadeUp, staggerContainer, viewportOnce } from '../utils/motionVariants'
 
 const STATS = [
-  { value: 5, suffix: '+', label: 'Projects Completed' },
-  { value: 8, suffix: '', label: 'Professional Certifications' },
+  { value: 7, suffix: '', label: 'Showcased Projects' },
+  { value: 4, suffix: '', label: 'Featured Software Projects' },
   { value: 1, suffix: '', label: 'Frontend Internship' },
 ]
 
 export default function About() {
   return (
-    <section id="about" className="relative section-padding py-28 lg:py-36">
+    <section id="about" className="relative section-padding py-16 lg:py-24">
       <div className="container-max grid lg:grid-cols-[0.9fr_1.1fr] gap-16 lg:gap-20">
         <div className="flex flex-col gap-10">
           <SectionHeading
             eyebrow="About"
-            title="Building modern, responsive web experiences."
-            description="I'm a Frontend Developer and final-year B.Tech student passionate about building responsive, accessible, and visually appealing web applications using React, JavaScript, and modern UI technologies. I'm actively seeking full-time and freelance opportunities where I can contribute and continue growing as a developer."
+            title="Engineering practical software solutions."
+            description="I am a B.Tech Computer Science & IT candidate (2022–2026) focused on software engineering, full-stack development and applied AI. My projects explore backend services, relational databases, workflow automation and document intelligence."
           />
 
           <motion.div
@@ -53,7 +53,7 @@ export default function About() {
             viewport={viewportOnce}
             className="text-muted text-lg leading-relaxed"
           >
-           I enjoy transforming ideas into modern, responsive web applications. My focus is on writing clean code, creating intuitive user interfaces, and continuously learning new technologies to build better digital experiences.
+           I enjoy turning ideas into working software, from interface design to application logic and data persistence. I am developing my engineering fundamentals through hands-on projects and continuous learning.
           </motion.p>
 
           <div className="relative pl-8 border-l border-white/10 flex flex-col gap-10">
@@ -91,8 +91,7 @@ export default function About() {
             >
               <FiCheckCircle className="text-accent mt-1 shrink-0" />
               <p className="text-muted text-sm leading-relaxed">
-                Presently open to freelance engagements and full-time frontend
-                roles — comfortable owning a feature end-to-end.
+                Open to entry-level software engineering and full-stack development opportunities.
               </p>
             </motion.div>
           </div>

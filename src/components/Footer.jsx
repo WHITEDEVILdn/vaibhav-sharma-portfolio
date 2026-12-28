@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { SOCIALS, PROFILE } from '../constants/data'
 import { fadeUp, viewportOnce } from '../utils/motionVariants'
 
@@ -23,7 +23,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
@@ -32,9 +32,14 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 data-cursor-hover
                 aria-label={s.label}
+                title={s.label}
+                style={{
+                  color: s.color,
+                  border: `1px solid ${s.color}35`,
+                }}
                 className="w-11 h-11 flex items-center justify-center rounded-full glass text-muted hover:text-ink hover:shadow-glow transition-all duration-300"
               >
-                <s.icon size={17} />
+                <s.icon size={20} />
               </a>
             ))}
           </div>
@@ -48,3 +53,4 @@ export default function Footer() {
     </footer>
   )
 }
+

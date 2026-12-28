@@ -1,3 +1,10 @@
+﻿import { SiLeetcode as PortfolioLeetCode, SiGithub as PortfolioGithub } from 'react-icons/si'
+import { FaLinkedin as PortfolioLinkedin } from 'react-icons/fa'
+import flowforgeImg from '../assets/images/project-flowforge.webp'
+import knowledgehubImg from '../assets/images/project-knowledgehub.webp'
+import shopsphereImg from '../assets/images/project-shopsphere.webp'
+import employeeImg from '../assets/images/project-employee.webp'
+
 import {
   FiGithub,
   FiLinkedin,
@@ -27,14 +34,15 @@ export { profilePhoto }
 
 export const PROFILE = {
   name: 'Vaibhav Sharma',
-  roles: ['Frontend Developer', 'React Developer', 'UI Developer', 'Freelancer'],
+  roles: ['Aspiring Software Engineer', 'Full-Stack Developer', 'AI Application Developer', 'Backend Developer'],
   location: 'Mathura, India',
   email: 'vaibhav9997258362@gmail.com',
   phone: '+91 8384848018',
   github: 'https://github.com/WHITEDEVILdn',
   linkedin: 'https://www.linkedin.com/in/vaibhav-sharma83/',
-  resumeUrl: '#',
-  availability: 'Available for freelance & full-time roles',
+  leetcode: 'https://leetcode.com/u/vaibhav9997258362/',
+  resumeUrl: '/resume/Vaibhav_Sharma_Resume.pdf',
+  availability: 'Open to Software Engineering Opportunities',
 }
 
 export const NAV_LINKS = [
@@ -48,22 +56,48 @@ export const NAV_LINKS = [
 ]
 
 export const SOCIALS = [
-  { label: 'GitHub', href: PROFILE.github, icon: FiGithub },
-  { label: 'LinkedIn', href: PROFILE.linkedin, icon: FiLinkedin },
-  { label: 'Email', href: `mailto:${PROFILE.email}`, icon: FiMail },
-  { label: 'Phone', href: `tel:${PROFILE.phone}`, icon: FiPhone },
+  {
+    label: 'GitHub',
+    href: PROFILE.github,
+    icon: PortfolioGithub,
+    color: '#E2E8F0',
+  },
+  {
+    label: 'LinkedIn',
+    href: PROFILE.linkedin,
+    icon: PortfolioLinkedin,
+    color: '#0A66C2',
+  },
+  {
+    label: 'LeetCode',
+    href: PROFILE.leetcode,
+    icon: PortfolioLeetCode,
+    color: '#FFA116',
+  },
+  {
+    label: 'Email',
+    href: `mailto:${PROFILE.email}`,
+    icon: FiMail,
+    color: '#22D3EE',
+  },
+  {
+    label: 'Phone',
+    href: `tel:${PROFILE.phone}`,
+    icon: FiPhone,
+    color: '#22C55E',
+  },
 ]
 
 export const QUICK_FACTS = [
   { label: 'Based in', value: 'Mathura, India' },
-  { label: 'Focus', value: 'React & Interfaces' },
-  { label: 'Education', value: 'B.Tech CS & IT, 2022–2026' },
+  { label: 'Focus', value: 'Full-Stack & AI Applications' },
+  { label: 'Education', value: 'B.Tech CS & IT, 2022 - 2026' },
   { label: 'Status', value: 'Open to work' },
 ]
 
 export const EDUCATION = [
   {
-    year: '2022 — 2026',
+    year: '2022 - 2026',
     title: 'B.Tech, Computer Science & IT',
     place: 'KIET Group of Institutions, Ghaziabad',
     detail: 'Coursework spanning data structures, web engineering, and applied UI systems.',
@@ -72,7 +106,7 @@ export const EDUCATION = [
 
 export const EXPERIENCE = [
   {
-    year: '06/2025 — 08/2025',
+    year: 'June 2025 - August 2025',
     title: 'Front-End Development Intern',
     place: 'QHR Solutions Pvt. Ltd.',
     detail:
@@ -82,38 +116,149 @@ export const EXPERIENCE = [
 ]
 
 export const SKILLS = [
-  { name: 'React', icon: SiReact, color: '#61DAFB', level: 40 },
-  { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E', level: 70 },
-  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8', level: 40 },
-  { name: 'HTML5', icon: SiHtml5, color: '#E34F26', level: 85 },
-  { name: 'CSS3', icon: SiCss, color: '#1572B6', level: 85 },
-  { name: 'Framer Motion', icon: SiFramer, color: '#8B5CF6', level: 55 },
-  { name: 'GitHub', icon: SiGithub, color: '#FFFFFF', level: 80 },
+  {
+    name: 'Programming Languages',
+    items: ['Java', 'Python', 'TypeScript', 'JavaScript'],
+  },
+  {
+    name: 'Frontend Development',
+    items: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'Framer Motion'],
+  },
+  {
+    name: 'Backend & Database',
+    items: ['Spring Boot', 'REST APIs', 'MySQL', 'Hibernate', 'JPA'],
+  },
+  {
+    name: 'AI & Engineering Tools',
+    items: ['RAG', 'Generative AI', 'Git', 'GitHub', 'Maven', 'Vite'],
+  },
 ]
 
 export const PROJECTS = [
   {
-    id: 'smart-gloves',
-    title: 'Smart Gloves for Disabled People',
-    tagline: 'Smart IoT Communication Glove',
-    description:
-      'Designed to help speech- and hearing-impaired users communicate more naturally through real-time gesture recognition, improving accessibility with an affordable wearable solution.',
-    tech: ['Arduino', 'Flex Sensors', 'IoT', 'Bluetooth','Embedded Systems'],
+    id: 'flowforge',
+    image: flowforgeImg,
+    title: 'FlowForge AI',
+    tagline: 'AI-Powered Workflow Automation',
+    category: 'AI',
+    year: '2026',
     featured: true,
-    year: '2025',
+    description:
+      'An AI-powered visual workflow automation platform featuring graph-based workflow design, execution management, webhook automation and execution history.',
+    tech: [
+      'TypeScript',
+      'Graph Algorithms',
+      'AI Integration',
+      'Workflow Automation',
+    ],
+    links: {
+      github: 'https://github.com/WHITEDEVILdn/FlowForge-AI',
+      live: 'https://flowforge-ai-a14x.onrender.com/',
+    },
+  },
+  {
+    id: 'knowledgehub',
+    image: knowledgehubImg,
+    title: 'KnowledgeHub AI',
+    tagline: 'RAG-Powered Document Intelligence',
+    category: 'AI',
+    year: '2026',
+    featured: true,
+    description:
+      'An intelligent document assistant using retrieval-augmented generation to process PDF documents, retrieve relevant passages and generate context-aware answers with source citations.',
+    tech: [
+      'Python',
+      'RAG',
+      'Generative AI',
+      'Document Processing',
+    ],
+    links: {
+      github: 'https://github.com/WHITEDEVILdn/KnowledgeHub-AI',
+      live: 'https://knowledgehub-ai-ten.vercel.app/',
+    },
+  },
+  {
+    id: 'shopsphere',
+    image: shopsphereImg,
+    title: 'ShopSphere',
+    tagline: 'Full-Stack E-Commerce Platform',
+    category: 'Full-stack',
+    year: '2026',
+    featured: true,
+    description:
+      'A full-stack e-commerce application featuring product discovery, shopping cart, checkout, order management and inventory control backed by REST APIs and a relational database.',
+    tech: [
+      'Java 17',
+      'Spring Boot',
+      'MySQL',
+      'REST APIs',
+      'Hibernate',
+    ],
+    links: {
+      github: 'https://github.com/WHITEDEVILdn/ShopSphere',
+      live: 'https://shopsphere-khaki-xi.vercel.app/',
+      liveLabel: 'Frontend demo',
+    },
+  },
+  {
+    id: 'smart-gloves',
     image: smartGlovesImg,
-    links: { live: '#', github: '#' },
+    title: 'Smart Glove',
+    tagline: 'Assistive Communication System',
+    category: 'IoT',
+    year: '2025',
+    featured: true,
+    majorProject: true,
+    description:
+      'College major project focused on accessible communication through an IoT-enabled wearable glove. The system uses flex sensors and gesture recognition to translate hand gestures into text and speech.',
+    tech: [
+      'Arduino',
+      'Flex Sensors',
+      'IoT',
+      'Bluetooth',
+      'Embedded Systems',
+    ],
+    links: {
+      live: '#',
+      github: '#',
+    },
+  },
+  {
+    id: 'employee',
+    image: employeeImg,
+    title: 'Employee Data Analysis',
+    tagline: 'Interactive HR Analytics Dashboard',
+    category: 'Analytics',
+    year: '2026',
+    featured: false,
+    description:
+      'An interactive workforce analytics dashboard featuring employee management, KPI visualization, departmental analysis, attrition insights, filtering and CSV export using fictional employee data.',
+    tech: [
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'Data Visualization',
+    ],
+    links: {
+      github: 'https://github.com/WHITEDEVILdn/employee-data-analysis',
+      live: 'https://employee-data-analysis-f622.vercel.app/',
+    },
   },
   {
     id: 'aimsr',
-    title: 'Asteria Institute of Medical Sciences & Research',
-    tagline: 'University + hospital web platform',
-    description:
-      'A flagship, full-scale website for a fictional medical university merged with a teaching hospital — covering colleges, research labs, hospital departments, admissions and campus life, built as a premium freelance showcase piece.',
-    tech: ['React', 'Framer Motion', 'Tailwind CSS'],
-    featured: true,
-    year: '2026',
     image: aimsrImg,
+    title: 'Asteria Institute of Medical Sciences & Research',
+    tagline: 'University & Hospital Web Platform',
+    category: 'Frontend',
+    year: '2026',
+    featured: false,
+    description:
+      'A responsive website for a fictional medical university and teaching hospital, showcasing academic programs, research facilities, hospital departments, admissions and campus life.',
+    tech: [
+      'React',
+      'Framer Motion',
+      'Tailwind CSS',
+    ],
     links: {
       live: 'https://aimsr-university-website.vercel.app',
       github: 'https://github.com/WHITEDEVILdn/asteria-medical-university',
@@ -121,32 +266,61 @@ export const PROJECTS = [
   },
   {
     id: 'drivesphere',
-    title: 'DriveSphere Automotive Platform',
-    tagline: 'Automotive showcase & configurator',
-    description:
-      'A cinematic automotive brand platform with a vehicle configurator, model comparison views, and a scroll-driven showroom experience built to feel like a premium OEM microsite.',
-    tech: ['React', 'GSAP', 'Tailwind CSS'],
-    featured: true,
-    year: '2025',
     image: driveSphereImg,
-    links: { live: 'https://drivesphere-x.vercel.app', github: '#' },
+    title: 'DriveSphere Automotive Platform',
+    tagline: 'Automotive Showcase & Configurator',
+    category: 'Frontend',
+    year: '2025',
+    featured: false,
+    description:
+      'An interactive automotive showcase featuring vehicle exploration, model comparisons and animated showroom experiences with a modern responsive interface.',
+    tech: [
+      'React',
+      'GSAP',
+      'Tailwind CSS',
+    ],
+    links: {
+      live: 'https://drivesphere-x.vercel.app',
+      github: 'https://github.com/WHITEDEVILdn/drivesphere-x',
+    },
   },
 ]
 
 export const CERTIFICATIONS = [
   {
-    title: 'React.js — Advanced Concepts',
-    issuer: 'Self-directed / Project-based',
-    year: '2025',
+    title: 'AWS Cloud Quest: Cloud Practitioner',
+    issuer: 'Amazon Web Services',
+    year: 'March 2026',
   },
   {
-    title: 'Front-End Development Internship',
-    issuer: 'QHR Solutions Pvt. Ltd.',
-    year: '2025',
+    title: 'Python Essentials 1',
+    issuer: 'Cisco Networking Academy & Python Institute',
+    year: 'June 2025',
   },
   {
-    title: 'B.Tech, Computer Science & IT',
-    issuer: 'KIET Group of Institutions',
-    year: '2022 — 2026',
+    title: 'AWS Academy Cloud Foundations',
+    issuer: 'AWS Academy',
+    year: 'November 2024',
+  },
+  {
+    title: 'Cybersecurity Foundation',
+    issuer: 'Palo Alto Networks Cybersecurity Academy',
+    year: 'August 2024',
+  },
+  {
+    title: 'DevOps Foundations: CI/CD',
+    issuer: 'LinkedIn Learning',
+    year: 'May 2025',
   },
 ]
+
+
+
+
+
+
+
+
+
+
+

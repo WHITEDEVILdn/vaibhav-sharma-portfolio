@@ -40,9 +40,9 @@ export default function App() {
             <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
             <main>
               <Hero />
+              <Projects />
               <About />
               <Skills />
-              <Projects />
               <Experience />
               <Certifications />
               <Contact />

@@ -1,161 +1,219 @@
+﻿import { SiVercel, SiRender } from 'react-icons/si'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FiArrowUpRight, FiGithub } from 'react-icons/fi'
+import { FiArrowUpRight, FiGithub, FiCode } from 'react-icons/fi'
 import SectionHeading from '../components/SectionHeading'
-import GlassCard from '../components/GlassCard'
 import { PROJECTS } from '../constants/data'
-import { fadeUp, viewportOnce } from '../utils/motionVariants'
 
-function ProjectShot({ project }) {
-  return (
-    <div className="relative w-full aspect-[3/2] rounded-xl overflow-hidden glass flex items-center justify-center">
-      {/* Ambient fill behind the image so letterboxing never looks empty */}
-      <div
-        className="absolute inset-0 opacity-60"
-        style={{
-          background:
-            'linear-gradient(135deg, rgba(59,130,246,0.18), rgba(139,92,246,0.14) 50%, rgba(34,211,238,0.12))',
-        }}
-      />
-      <img
-        src={project.image}
-        alt={`${project.title} preview`}
-        loading="lazy"
-        className="relative w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-      />
-    </div>
-  )
-}
+const categories = [
+  'All',
+  'AI',
+  'Full-stack',
+  'Analytics',
+  'IoT',
+  'Frontend',
+]
 
-function FeaturedProject({ project, index }) {
-  const reversed = index % 2 === 1
+function ProjectCard({ project, compact = false }) {
+  const isMajor = project.id === 'smart-gloves' || project.majorProject
+
+  const liveUrl = project.links?.live || ''
+
+  const hosting = liveUrl.includes('.vercel.app')
+    ? { name: 'Vercel', icon: SiVercel }
+    : liveUrl.includes('.onrender.com')
+      ? { name: 'Render', icon: SiRender }
+      : null
+
   return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="show"
-      viewport={viewportOnce}
-      className={`grid lg:grid-cols-2 gap-8 lg:gap-14 items-center ${
-        reversed ? 'lg:[&>*:first-child]:order-2' : ''
-      }`}
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3 }}
+      className="glass rounded-xl2 overflow-hidden flex flex-col"
     >
-      <GlassCard tilt className="p-3 group">
-        <ProjectShot project={project} />
-      </GlassCard>
+      <div className="relative aspect-[16/9] bg-white/5 overflow-hidden flex items-center justify-center">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.title} preview`}
+            loading="lazy"
+            className="w-full h-full object-contain"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-primary/20 to-secondary/10">
+            <FiCode size={42} className="text-accent" />
+            <span className="font-display text-xl text-ink text-center px-4">
+              {project.title}
+            </span>
+          </div>
+        )}
 
-      <div className="flex flex-col gap-5">
-        <span className="font-mono text-xs text-accent tracking-widest uppercase">
-          Featured · {project.year}
+                {hosting && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`View application hosted on ${hosting.name}`}
+            className="absolute top-3 right-3 flex items-center gap-2 rounded-full bg-slate-950/90 border border-white/20 px-3 py-1.5 text-xs font-medium text-white hover:border-cyan-400/60 transition-all duration-300"
+          >
+            <hosting.icon size={14} />
+            {hosting.name}
+          </a>
+        )}
+
+        {isMajor && (
+          <span className="absolute top-3 left-3 rounded-full bg-slate-950/90 border border-cyan-400/30 px-3 py-1.5 text-xs font-medium text-cyan-300">
+            College Major Project
+          </span>
+        )}
+      </div>
+
+      <div className={`${compact ? 'p-5' : 'p-6'} flex flex-col gap-4 flex-1`}>
+        <span className="text-xs font-mono text-accent uppercase tracking-widest">
+          {project.category} / {project.year}
         </span>
-        <h3 className="font-display text-2xl sm:text-3xl text-ink">
+
+        <h3 className={`font-display text-ink ${compact ? 'text-xl' : 'text-2xl'}`}>
           {project.title}
         </h3>
-        <p className="text-muted text-sm uppercase tracking-wide">{project.tagline}</p>
-        <p className="text-muted leading-relaxed">{project.description}</p>
+
+        {project.tagline && (
+          <p className="text-sm font-medium text-accent">
+            {project.tagline}
+          </p>
+        )}
+
+        <p className="text-muted text-sm leading-relaxed flex-1">
+          {project.description}
+        </p>
 
         <div className="flex flex-wrap gap-2">
-          {project.tech.map((t) => (
+          {(project.tech || []).map(t => (
             <span
               key={t}
-              className="px-3 py-1 rounded-full glass text-xs text-muted font-mono"
+              className="rounded-full bg-white/5 px-3 py-1 text-xs text-muted"
             >
               {t}
             </span>
           ))}
         </div>
 
-        <div className="flex items-center gap-4 pt-2">
-          <a
-            href={project.links.live}
-            data-cursor-hover
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium shadow-glow hover:opacity-90 transition-opacity"
-          >
-            Learn More <FiArrowUpRight />
-          </a>
-          <a
-            href={project.links.github}
-            data-cursor-hover
-            aria-label={`${project.title} on GitHub`}
-            className="w-10 h-10 flex items-center justify-center rounded-full glass text-muted hover:text-ink transition-colors"
-          >
-            <FiGithub />
-          </a>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
-function CompactProject({ project }) {
-  return (
-    <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={viewportOnce}>
-      <GlassCard className="p-0 h-full flex flex-col gap-0 group overflow-hidden">
-        <ProjectShot project={project} />
-        <div className="p-6 flex flex-col gap-4 flex-1">
-          <div className="flex items-start justify-between">
-            <span className="font-mono text-xs text-muted">{project.year}</span>
-            <a
-              href={project.links.github}
-              data-cursor-hover
-              aria-label={`${project.title} on GitHub`}
-              className="text-muted group-hover:text-ink transition-colors"
-            >
-              <FiGithub size={16} />
-            </a>
-          </div>
-          <h3 className="font-display text-xl text-ink">{project.title}</h3>
-          <p className="text-muted text-sm leading-relaxed flex-1">
-            {project.description}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((t) => (
-              <span
-                key={t}
-                className="px-2.5 py-1 rounded-full bg-white/5 text-[11px] text-muted font-mono"
+        {(project.links?.github && project.links.github !== '#' ||
+          project.links?.live && project.links.live !== '#') && (
+          <div className="flex flex-wrap gap-4 pt-3 border-t border-white/10">
+            {project.links?.github && project.links.github !== '#' && (
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-ink hover:text-accent transition-colors"
               >
-                {t}
-              </span>
-            ))}
+                <FiGithub /> Source code
+              </a>
+            )}
+
+            {project.links?.live && project.links.live !== '#' && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-sm text-accent"
+              >
+                {project.links.liveLabel || 'Live demo'}
+                <FiArrowUpRight />
+              </a>
+            )}
           </div>
-          <a
-            href={project.links.live}
-            data-cursor-hover
-            className="inline-flex items-center gap-1.5 text-sm text-accent font-medium mt-1"
-          >
-            View project <FiArrowUpRight size={14} />
-          </a>
-        </div>
-      </GlassCard>
-    </motion.div>
+        )}
+      </div>
+    </motion.article>
   )
 }
 
 export default function Projects() {
-  const featured = PROJECTS.filter((p) => p.featured)
-  const rest = PROJECTS.filter((p) => !p.featured)
+  const [filter, setFilter] = useState('All')
+
+  const projects = PROJECTS.filter(
+    p => filter === 'All' || p.category === filter
+  )
+
+  const featured = projects.filter(p => p.featured)
+  const additional = projects.filter(p => !p.featured)
 
   return (
-    <section id="projects" className="relative section-padding py-28 lg:py-36">
-      <div className="container-max flex flex-col gap-20">
+    <section id="projects" className="section-padding py-16 lg:py-24">
+      <div className="container-max flex flex-col gap-10">
+
         <SectionHeading
-          eyebrow="Selected Work"
-          title="Projects built to solve real problems."
-          description="A mix of client-facing platforms and concept builds — each one designed as a complete product, not just a demo."
+          eyebrow="Selected engineering work"
+          title="From ideas to working systems."
+          description="Explore my software, AI, analytics and embedded systems projects."
         />
 
-        <div className="flex flex-col gap-24">
-          {featured.map((project, i) => (
-            <FeaturedProject project={project} index={i} key={project.id} />
+        <div className="flex flex-wrap gap-2" aria-label="Filter projects">
+          {categories.map(c => (
+            <button
+              key={c}
+              aria-pressed={filter === c}
+              onClick={() => setFilter(c)}
+              className={`rounded-full px-4 py-2 text-sm border transition-colors ${
+                filter === c
+                  ? 'bg-primary text-white border-primary'
+                  : 'glass text-muted border-white/10'
+              }`}
+            >
+              {c}
+            </button>
           ))}
         </div>
 
-        {rest.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rest.map((project) => (
-              <CompactProject project={project} key={project.id} />
-            ))}
+        {featured.length > 0 && (
+          <div className="flex flex-col gap-6">
+            <div>
+              <h3 className="font-display text-3xl text-ink">
+                Featured Projects
+              </h3>
+              <p className="text-muted text-sm mt-2">
+                Selected projects across software engineering, applied AI and embedded systems.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {featured.map(project => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
           </div>
         )}
+
+        {additional.length > 0 && (
+          <div className="flex flex-col gap-6 pt-10 border-t border-white/10">
+            <div>
+              <h3 className="font-display text-3xl text-ink">
+                Additional Projects
+              </h3>
+              <p className="text-muted text-sm mt-2">
+                More work exploring analytics, web development and interactive experiences.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {additional.map(project => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  compact
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
       </div>
     </section>
   )
 }
+

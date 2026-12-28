@@ -46,13 +46,13 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative section-padding py-28 lg:py-36">
+    <section id="contact" className="relative section-padding py-16 lg:py-24">
       <div className="container-max grid lg:grid-cols-[0.9fr_1.1fr] gap-16">
         <div className="flex flex-col gap-10">
           <SectionHeading
             eyebrow="Contact"
-            title="Have a project in mind?"
-            description="Whether it's a full product build or a single polished interface — tell me what you're working on."
+            title="Let’s connect."
+            description="Open to software engineering opportunities, technical conversations and collaboration."
           />
 
           <div className="flex flex-col gap-4">
@@ -129,7 +129,7 @@ export default function Contact() {
                 rows={5}
                 value={form.message}
                 onChange={handleChange}
-                placeholder="Tell me about your project…"
+                placeholder="Tell me about the opportunity…"
                 className="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-ink placeholder:text-muted/60 outline-none focus:border-accent transition-colors resize-none"
               />
             </div>

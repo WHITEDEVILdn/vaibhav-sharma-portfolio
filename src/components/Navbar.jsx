@@ -89,10 +89,10 @@ export default function Navbar({ onOpenCommandPalette }) {
 
             <MagneticButton
               as="a"
-              href={PROFILE.resumeUrl}
+              href="#contact"
               className="hidden md:inline-flex items-center px-5 py-2 rounded-full bg-gradient-to-r from-primary to-secondary text-sm font-medium text-white shadow-glow hover:opacity-90 transition-opacity"
             >
-              Hire Me
+              Contact
             </MagneticButton>
 
             <button
