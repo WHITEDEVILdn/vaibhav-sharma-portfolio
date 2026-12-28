@@ -115,7 +115,7 @@ export const PROJECTS = [
     year: '2026',
     image: aimsrImg,
     links: {
-      live: 'https://asteria-medical-university.vercel.app',
+      live: 'https://aimsr-university-website.vercel.app',
       github: 'https://github.com/WHITEDEVILdn/asteria-medical-university',
     },
   },
