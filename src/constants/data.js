@@ -91,13 +91,13 @@ export const SOCIALS = [
 export const QUICK_FACTS = [
   { label: 'Based in', value: 'Mathura, India' },
   { label: 'Focus', value: 'Full-Stack & AI Applications' },
-  { label: 'Education', value: 'B.Tech CS & IT, 2022 - 2026' },
+  { label: 'Education', value: 'B.Tech CS & IT, 2023 - 2026' },
   { label: 'Status', value: 'Open to work' },
 ]
 
 export const EDUCATION = [
   {
-    year: '2022 - 2026',
+    year: '2023 - 2026',
     title: 'B.Tech, Computer Science & IT',
     place: 'KIET Group of Institutions, Ghaziabad',
     detail: 'Coursework spanning data structures, web engineering, and applied UI systems.',
