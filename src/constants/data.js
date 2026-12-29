@@ -1,4 +1,4 @@
-﻿import { SiLeetcode as PortfolioLeetCode, SiGithub as PortfolioGithub } from 'react-icons/si'
+import { SiLeetcode as PortfolioLeetCode, SiGithub as PortfolioGithub } from 'react-icons/si'
 import { FaLinkedin as PortfolioLinkedin } from 'react-icons/fa'
 import flowforgeImg from '../assets/images/project-flowforge.webp'
 import knowledgehubImg from '../assets/images/project-knowledgehub.webp'
@@ -106,12 +106,12 @@ export const EDUCATION = [
 
 export const EXPERIENCE = [
   {
-    year: 'June 2025 - August 2025',
-    title: 'Front-End Development Intern',
+    year: '20 June 2025 - 20 August 2025',
+    title: 'Frontend Development Intern',
     place: 'QHR Solutions Pvt. Ltd.',
     detail:
-      'Developed responsive UI components using HTML, CSS, JavaScript, and React while collaborating with the frontend team to deliver production-ready features and improve user experience.',
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'React'],
+      'Completed a two-month frontend development internship focused on Responsive Website Design using HTML, CSS and JavaScript. Applied responsive web design principles and frontend development techniques to practical website development.',
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
   },
 ]
 
